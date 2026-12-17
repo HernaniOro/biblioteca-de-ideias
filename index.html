@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1A0601">
+  <meta name="description" content="Biblioteca virtual: os livros que você leu e as ideias que eles fizeram nascer.">
+  <title>Biblioteca · Tolle, lege</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%235A1903' stroke='%23E88006' stroke-width='2'/%3E%3Cpath d='M16 6v20M9 13h14' stroke='%23E88006' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="luz" aria-hidden="true"></div>
+
+  <header class="cabecalho">
+    <a class="marca" href="#/" aria-label="Biblioteca, voltar à estante">
+      <svg class="rosacea" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <radialGradient id="rosa-luz" cx="50%" cy="40%" r="60%">
+            <stop offset="0" stop-color="#FFE7B0" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#FFE7B0" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="50" cy="50" r="47" fill="#1A0601" stroke="#E88006" stroke-width="3"/>
+        <g stroke="#1A0601" stroke-width="2.5">
+          <path d="M50 50 L50 6 A44 44 0 0 1 81.1 18.9 Z" fill="#E94130"/>
+          <path d="M50 50 L81.1 18.9 A44 44 0 0 1 94 50 Z" fill="#E88006"/>
+          <path d="M50 50 L94 50 A44 44 0 0 1 81.1 81.1 Z" fill="#374001"/>
+          <path d="M50 50 L81.1 81.1 A44 44 0 0 1 50 94 Z" fill="#E86431"/>
+          <path d="M50 50 L50 94 A44 44 0 0 1 18.9 81.1 Z" fill="#E94130"/>
+          <path d="M50 50 L18.9 81.1 A44 44 0 0 1 6 50 Z" fill="#E88006"/>
+          <path d="M50 50 L6 50 A44 44 0 0 1 18.9 18.9 Z" fill="#374001"/>
+          <path d="M50 50 L18.9 18.9 A44 44 0 0 1 50 6 Z" fill="#E86431"/>
+        </g>
+        <circle cx="50" cy="50" r="18" fill="#5A1903" stroke="#E88006" stroke-width="3"/>
+        <path d="M50 38v24M41 47h18" stroke="#F6C25B" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="47" fill="url(#rosa-luz)"/>
+      </svg>
+      <span class="marca-texto">
+        <span class="marca-titulo">Biblioteca</span>
+        <span class="marca-lema">Tolle, lege — toma e lê</span>
+      </span>
+    </a>
+
+    <div class="busca">
+      <label class="sr" for="busca">Buscar livros e ideias</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="busca" type="search" placeholder="Buscar livros e ideias" autocomplete="off">
+    </div>
+
+    <div class="acoes">
+      <button class="botao botao-ouro" type="button" data-acao="novo-livro">
+        <span aria-hidden="true">✚</span> <span>Livro</span>
+      </button>
+      <details class="menu">
+        <summary class="botao botao-sombra" aria-label="Cópia de segurança">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+          <span class="so-largo">Cópia</span>
+        </summary>
+        <div class="menu-lista">
+          <button type="button" data-acao="exportar">Exportar cópia de segurança</button>
+          <button type="button" data-acao="importar">Importar cópia de segurança</button>
+          <p>Leve seus livros de um aparelho para outro com este arquivo.</p>
+        </div>
+      </details>
+      <input id="arquivo-importar" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <nav class="abas" aria-label="Seções">
+    <a href="#/" data-aba="estante">Estante</a>
+    <span class="abas-ornamento" aria-hidden="true">✦</span>
+    <a href="#/ideias" data-aba="ideias">Todas as ideias</a>
+  </nav>
+
+  <main id="principal" class="principal">
+    <section class="estante" id="estante" aria-label="Estante de livros"></section>
+    <section class="livro" id="livro" aria-label="Livro aberto"></section>
+    <section class="ideias-todas" id="ideias-todas" aria-label="Todas as ideias"></section>
+  </main>
+
+  <dialog class="janela" id="janela-livro" aria-labelledby="janela-livro-titulo">
+    <form method="dialog" id="form-livro" novalidate>
+      <h2 id="janela-livro-titulo">Novo livro</h2>
+      <div class="ornamento" aria-hidden="true"></div>
+      <label class="campo">
+        <span>Título <em>obrigatório</em></span>
+        <input name="titulo" required maxlength="200" autocomplete="off">
+      </label>
+      <p class="erro" id="erro-titulo" role="alert" hidden>Dê um título ao livro.</p>
+      <label class="campo">
+        <span>Autor</span>
+        <input name="autor" maxlength="200" autocomplete="off">
+      </label>
+      <div class="campo-duplo">
+        <label class="campo">
+          <span>Terminei de ler em</span>
+          <input name="lido" type="date">
+        </label>
+        <fieldset class="campo estrelas-campo">
+          <legend>Quanto gostei</legend>
+          <div class="estrelas-escolha" id="estrelas-escolha"></div>
+        </fieldset>
+      </div>
+      <label class="campo">
+        <span>Temas <em>separados por vírgula</em></span>
+        <input name="temas" maxlength="300" autocomplete="off" placeholder="fé, história, romance">
+      </label>
+      <label class="campo">
+        <span>Capa <em>opcional: endereço de uma imagem. Sem ela, procuro a capa pelo título.</em></span>
+        <input name="capa" type="url" maxlength="1000" autocomplete="off" placeholder="https://…">
+      </label>
+      <div class="janela-botoes">
+        <button class="botao botao-sombra" type="button" data-acao="fechar-janela">Cancelar</button>
+        <button class="botao botao-ouro" type="submit" value="salvar">Guardar na estante</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="janela janela-pequena" id="janela-confirmar" aria-labelledby="confirmar-titulo">
+    <form method="dialog">
+      <h2 id="confirmar-titulo">Tem certeza?</h2>
+      <p id="confirmar-texto"></p>
+      <div class="janela-botoes">
+        <button class="botao botao-sombra" value="nao" autofocus>Manter</button>
+        <button class="botao botao-rubi" value="sim">Excluir</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
